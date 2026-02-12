@@ -1,0 +1,50 @@
+# -----------------------------
+# R / RStudio
+# -----------------------------
+.Rproj.user/
+.Rhistory
+.RData
+.quarto/
+
+# -----------------------------
+# OS / Editor
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Secrets / Auth
+# -----------------------------
+.env*
+.httr-oauth
+
+# -----------------------------
+# Build artifacts (RMarkdown / LaTeX)
+# -----------------------------
+*.pdf
+*.tex
+*.log
+*.aux
+*.knit.md
+
+# -----------------------------
+# Shiny runtime data
+# -----------------------------
+Data/**
+data-raw/**
+shiny/radeologyFlow/Data/**
+
+# Keep directory structure if needed
+!Data/.gitkeep
+!shiny/Data/.gitkeep
+
+# -----------------------------
+# Docker runtime noise (optional)
+# -----------------------------
+docker-volumes/
+
+
+
+
+.Rproj.user
+.quarto

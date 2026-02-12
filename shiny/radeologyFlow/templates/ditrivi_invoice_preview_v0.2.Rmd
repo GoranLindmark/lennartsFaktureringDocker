@@ -1,0 +1,151 @@
+---
+title: "Faktura (förhandsvisning)"
+runtime: shiny
+output:
+  html_document:
+    df_print: paged
+params:
+  email = NULL
+  Clinic: NULL
+  FakturaNr: NULL
+  FakturaDatum: NULL
+  FörfalloDatum: NULL
+  Summa: NULL
+  moms: NULL
+  Att_Betala: NULL
+  data: NULL
+header-includes:
+  - '\usepackage{fontspec}'
+  - '\usepackage{tabularx}'
+  - '\usepackage{booktabs}'
+  - '\usepackage{fancyhdr}'
+  - '\pagestyle{fancy}'
+  - '\usepackage{makecell}'
+  - '\fancyhf{}'
+  - '\usepackage{changepage}'
+  - '\usepackage{titling}'
+  - '\setlength{\droptitle}{-2.5cm}'
+  - '\renewcommand{\headrulewidth}{0pt}'
+  - '\renewcommand{\footrulewidth}{0.4pt}'
+  - '\setlength{\footskip}{40pt}'
+  - '\setlength{\textheight}{\dimexpr\textheight-10pt}'
+  - '\fancyfoot[C]{\footnotesize\begin{minipage}{\textwidth}\centering
+      \begin{tabular}{llll}
+        Adress & Tel & Org Nr & Bankgiro \\
+        Runsberga 19 & 070-3997910 & 916580-9873 & 611-0308 \\
+        387 93 Borgholm & & & \\
+      \end{tabular}\\
+      \begin{tabular}{ll}
+        Godkänd för F-skatt & Momsreg.nr SE916580987301 \\
+      \end{tabular}
+    \end{minipage}}'
+---
+
+
+
+
+
+```{r}
+if (knitr::is_html_output()) {
+  cat(sprintf("
+    <h1 style='margin-top:0;'>DITRIVI</h1>
+    <div>HANDELSBOLAG<br>Lennart och AnnCathrine Sjöström</div>
+    <h2 style='margin-top:30px;'>%s</h2>
+  ", params$Clinic))
+} else {
+  cat("
+\\thispagestyle{fancy}
+\\LARGE DITRIVI
+\\normalsize \\\\
+HANDELSBOLAG \\\\
+Lennart och AnnCathrine Sjöström
+
+\vspace{1.5 cm}
+
+\\LARGE ", params$Clinic, "
+\vspace{2.0 cm}
+")
+}
+```
+
+
+
+
+```{r}
+if (knitr::is_html_output()) {
+
+  htmltools::tags$table(
+    style = "width:100%; margin-bottom:20px;",
+    htmltools::tags$tr(
+      htmltools::tags$td(htmltools::strong("Fakturanummer")),
+      htmltools::tags$td(params$FakturaNr)
+    ),
+    htmltools::tags$tr(
+      htmltools::tags$td(htmltools::strong("Fakturadatum")),
+      htmltools::tags$td(params$FakturaDatum)
+    ),
+    htmltools::tags$tr(
+      htmltools::tags$td(htmltools::strong("Sista betalningsdag")),
+      htmltools::tags$td(params$FörfalloDatum)
+    )
+  )
+
+} else {
+
+  cat("
+\\begin{tabularx}{\\textwidth}{lX}
+\\textbf{Fakturanummer} & ", params$FakturaNr, " \\\\
+\\textbf{Fakturadatum} & ", params$FakturaDatum, " \\\\
+\\textbf{Sista betalningsdag} & ", params$FörfalloDatum, " \\\\
+\\end{tabularx}
+
+\vspace{1.5 cm}
+")
+}
+```
+
+
+```{r}
+library(knitr)
+
+
+df <- params$data
+
+if (!is.data.frame(df) || ncol(df) == 0) {
+  cat("Inga avläsningar tillgängliga")
+} else {
+
+  pretty_names <- c(
+    "Veterinär",
+    "Djurägare",
+    "Patientnamn",
+    "Besvarad",
+    "Antal",
+    "Belopp"
+  )
+
+  # Trim or extend names safely to match df
+  colnames(df) <- pretty_names[seq_len(ncol(df))]
+
+  if (knitr::is_html_output()) {
+
+    kable(
+      df,
+      format = "html",
+      escape = FALSE
+    )
+
+  } else {
+
+    kable(
+      df,
+      format = "latex",
+      booktabs = TRUE,
+      sanitize.text.function = identity
+    )
+  }
+}
+
+```
+
+

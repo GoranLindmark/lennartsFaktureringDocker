@@ -1,0 +1,139 @@
+---
+title: "Faktura"
+output:
+  pdf_document:
+    latex_engine: xelatex
+geometry: a4paper, margin=2cm
+params:
+  email: NULL
+  FakturaNr: NULL
+  FakturaDatum: NULL
+  FörfalloDatum: NULL
+  Clinic: NULL
+  Summa: NULL
+  moms: NULL
+  Att_Betala: NULL
+  data: NULL
+header-includes:
+  - '\usepackage{tabularx}'
+  - '\usepackage{booktabs}'
+  - '\usepackage{fancyhdr}'
+  - '\usepackage{fontspec}'
+  - '\pagestyle{fancy}'
+  - '\usepackage{makecell}'
+  - '\fancyhf{}'
+  - '\usepackage{changepage}'
+  - '\usepackage{titling}'
+  - '\setlength{\droptitle}{-2.5cm}'
+  - '\renewcommand{\headrulewidth}{0pt}'
+  - '\renewcommand{\footrulewidth}{0.4pt}'
+  - '\setlength{\footskip}{40pt}'
+  - '\setlength{\textheight}{\dimexpr\textheight-10pt}'
+  - '\fancyfoot[C]{\footnotesize\begin{minipage}{\textwidth}\centering
+      \begin{tabular}{llll}
+        Adress & Tel & Org Nr & Bankgiro \\
+        Runsberga 19 & 070-3997910 & 916580-9873 & 611-0308 \\
+        387 93 Borgholm & & & \\
+      \end{tabular}\\
+      \begin{tabular}{ll}
+        Godkänd för F-skatt & Momsreg.nr SE916580987301 \\
+      \end{tabular}
+    \end{minipage}}'
+---
+
+```{r setup, include=FALSE}
+latex_escape <- function(x) {
+  if (is.null(x)) return("")
+  x <- as.character(x)
+  x <- gsub("\\\\", "\\\\textbackslash{}", x)
+  x <- gsub("([#$%&_{}])", "\\\\\\1", x)
+  x
+}
+```
+
+```{r, include=FALSE}
+clinic_tex <- latex_escape(params$Clinic)
+email_tex <- latex_escape(params$email)
+FakturaNr_tex <- latex_escape(params$FakturaNr)
+FakturaDatum_tex <- latex_escape( params$FakturaDatum )
+FörfalloDatum_tex <- latex_escape(params$FörfalloDatum )
+
+```
+
+
+```{=latex}
+\thispagestyle{fancy}
+\LARGE DITRIVI \\
+\normalsize HANDELSBOLAG \\
+Lennart och AnnCathrine Sjöström \\
+
+\vspace{2cm}
+
+\LARGE \textnormal{`r clinic_tex`} \\
+\normalsize \textnormal{`r email_tex`} \\
+\vspace{1cm}
+
+
+\begin{tabularx}{\textwidth}{lX}
+\textbf{Fakturanummer} & \textnormal{`r FakturaNr_tex`} \\
+\textbf{Fakturadatum} & \textnormal{`r FakturaDatum_tex`} \\
+\textbf{Sista betalningsdag} & \textnormal{`r FörfalloDatum_tex`} \\
+\end{tabularx}
+
+\vspace{1 cm}
+```
+
+
+```{r, echo=FALSE, results='asis'}
+library(knitr)
+
+
+df <- params$data
+
+if (!is.data.frame(df) || ncol(df) == 0) {
+  cat("Inga avläsningar tillgängliga")
+} else {
+
+  pretty_names <- c(
+    "Veterinär",
+    "Djurägare",
+    "Patientnamn",
+    "Besvarad",
+    "Antal",
+    "Belopp"
+  )
+
+  # Trim or extend names safely to match df
+  colnames(df) <- pretty_names[seq_len(ncol(df))]
+  
+  cat("\\begin{adjustwidth}{2 cm}{0cm}\n")
+  cat("\\small\n")
+
+  print(
+    kable(df,
+         format = "latex",
+         booktabs = TRUE,
+         escape = TRUE)
+  )
+  
+  cat("\n\\end{adjustwidth}")
+}
+
+```
+
+
+\begin{adjustwidth}{9.3cm}{0cm}
+\begin{tabular}{ll}
+\textbf{Delsumma} & `r params$Summa` \\
+\textbf{Moms}     & `r params$moms` \\
+\textbf{Total}    & `r params$Att_Betala` \\
+
+
+\end{tabular}
+\end{adjustwidth}
+
+\vspace{3.0cm}
+
+**Betalas till bg 611-0308 (Ditrivi Hb)**  
+Skriv fakturanummer i Meddelande
+

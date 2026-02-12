@@ -1,0 +1,112 @@
+---
+title: "Faktura"
+output:
+  pdf_document:
+    latex_engine: xelatex
+geometry: a4paper, margin=2cm
+params:
+  email: NULL
+  FakturaNr: NULL
+  FakturaDatum: NULL
+  FörfalloDatum: NULL
+  Clinic: NULL
+  Summa: NULL
+  moms: NULL
+  Att_Betala: NULL
+  data: NULL
+header-includes:
+  - '\usepackage{tabularx}'
+  - '\usepackage{booktabs}'
+  - '\usepackage{fancyhdr}'
+  - '\pagestyle{fancy}'
+  - '\usepackage{makecell}'
+  - '\fancyhf{}'
+  - '\usepackage{changepage}'
+  - '\usepackage{titling}'
+  - '\setlength{\droptitle}{-2.5cm}'
+  - '\renewcommand{\headrulewidth}{0pt}'
+  - '\renewcommand{\footrulewidth}{0.4pt}'
+  - '\setlength{\footskip}{40pt}'   # default ~10pt, increase to push footer down
+  - '\setlength{\textheight}{\dimexpr\textheight-10pt}' # optional: balance page layout
+  - '\fancyfoot[C]{\footnotesize\begin{minipage}{\textwidth}\centering
+      \begin{tabular}{llll}
+        Adress & Tel & Org Nr & Bankgiro \\
+        Runsberga 19 & 070-3997910 & 916580-9873 & 611-0308 \\
+        387 93 Borgholm & & & \\
+      \end{tabular}\\
+      \begin{tabular}{ll}
+        Godkänd för F-skatt & Momsreg.nr SE916580987301 \\
+      \end{tabular}
+    \end{minipage}}'
+
+
+
+  
+---
+\thispagestyle{fancy}
+\LARGE DITRIVI
+\normalsize 
+\newline HANDELSBOLAG  
+\normalsize Lennart och AnnCathrine Sjöström  
+
+\vspace{1.5 cm}
+
+
+  
+\LARGE `r params$Clinic`
+\normalsize 
+\newline `r params$email`
+\vspace{2.0 cm}
+\large
+
+
+\begin{tabularx}{\textwidth}{lX}
+\textbf{Fakturanummer} & `r params$FakturaNr` \\
+\textbf{Fakturadatum} & `r params$FakturaDatum` \\
+\textbf{Sista betalningsdag} & `r params$FörfalloDatum` \\
+\end{tabularx}
+
+\vspace{1.5 cm}
+
+
+\begin{adjustwidth}{1cm}{}
+
+\textbf{Bedömning av röntgenbilder och klinisk rådgivning}
+
+
+```{r echo=FALSE}
+library(knitr)
+
+# assign the data from params
+df <- params$data
+
+# format the Besvarad column (already Date in your params)
+df$Besvarad <- df$Besvarad
+
+# render the table
+kable(df,
+      format = "latex",
+      booktabs = TRUE,
+      col.names = c("Veterinär", "Djurägare", "Patientnamn", "Besvarad", "Antal", "Belopp"),
+      sanitize.text.function = identity)
+```
+\end{adjustwidth}
+\vspace{0.5cm}
+
+
+\begin{adjustwidth}{10cm}{}
+\begin{tabular}{ll}
+\textbf{Delsumma} & `r params$Summa` \\
+\textbf{Moms}     & `r params$moms` \\
+\textbf{Total}    & `r params$Att_Betala` \\
+\Xhline{2\arrayrulewidth} 
+
+\end{tabular}
+\end{adjustwidth}
+
+\vspace{3.0cm}
+
+**Betalas till bg 611-0308 (Ditrivi Hb)**  
+Skriv fakturanummer i Meddelande
+
+

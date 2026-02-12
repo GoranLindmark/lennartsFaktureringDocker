@@ -1,0 +1,5 @@
+the installer needs to be a standalone executable.
+it needs to
+  1. place the r SW into the pc
+  2. create the .Renviron file
+  3. define the installation is user or operator

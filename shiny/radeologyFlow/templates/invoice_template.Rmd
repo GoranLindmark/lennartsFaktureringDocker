@@ -1,0 +1,39 @@
+---
+title: "Faktura"
+output: pdf_document
+params:
+  FakturaNr: NULL
+  FakturaDatum: NULL
+  FörfalloDatum: NULL
+  Clinic: NULL
+  Summa: NULL
+  moms: NULL
+  Att_Betala: NULL
+  Betalt: NULL
+  InvoiceCreated: NULL
+  data: NULL
+---
+
+# DITRIVI HANDELSBOLAG  
+Lennart och AnnCathrine Sjöström
+
+---
+
+### FAKTURA
+
+| Fakturanummer     | `r params$FakturaNr`       |
+|-------------------|------------------------------|
+| Fakturadatum      | `r params$FakturaDatum`    |
+| Sista betalningsdag | `r params$FörfalloDatum` |
+
+---
+
+### `r params$Clinic `
+
+Bedömning av röntgenbilder och klinisk rådgivning
+
+```{r echo=FALSE, results='asis'}
+library(knitr)
+# kable(params$data, col.names = c("Veterinär", "Djurägare", "Pat namn", "Antal", "Besvarad"))
+
+kable(params$data, col.names = c("Veterinär", "Djurägare", "Pat namn", "Besvarad", "Antal", "Belopp"))
