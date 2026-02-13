@@ -43,6 +43,7 @@ library(stringr)
 library(shinyjs)
 library(promises)
 library(future)
+library(readxl)
 plan(multisession)
 
 
@@ -67,7 +68,7 @@ source_files <- function(path) {
     )
   }
 }
-source_files(file.path( "shiny/radeologyFlow/modules-CRUD/invoicing"))
+
 
 source_files(file.path(APP_ROOT, "modules-CRUD/UI"))
 source_files(file.path(APP_ROOT, "modules-CRUD/invoicing"))
