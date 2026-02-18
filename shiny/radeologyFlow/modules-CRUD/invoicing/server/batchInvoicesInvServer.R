@@ -9,7 +9,6 @@ batchInvoicesInvServer <- function(
 ) {
    moduleServer(id, function(input, output, session) {
       ns <- session$ns
-      print("batchInvoicesInvServ initialized")
       
       # 1. Open modal
       observeEvent(input$batchInv, {

@@ -62,7 +62,11 @@ ObservationsServer <- function(id, dbPtr, rv) {
       idx <- input$obsTable_rows_selected
       
       if (length(idx) == 1 && nrow(rv$observations) >= idx) {
+        print("===== rv$observations$observationId ==== ")
+        print(rv$observations$observationId)
+        
         selectedId(rv$observations$observationId[idx])
+        
       } else {
         selectedId(NULL)
       }
@@ -70,9 +74,7 @@ ObservationsServer <- function(id, dbPtr, rv) {
     
     # ADD
     observeEvent(input$addBtn, {
-      print("input$addBtn")
-      print("=======  clinicsChoices =====")
-      print(class(rv$clinicChoices ))
+     
       showModal(
         ObservationsModal(
           ns,
@@ -105,7 +107,6 @@ ObservationsServer <- function(id, dbPtr, rv) {
     observeEvent(input$editBtn, {
       id <- selectedId()
       if (is.null(id)) return()
-      
       
       row <- ObservationsWorker$read(dbPtr, id)
       

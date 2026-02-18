@@ -18,8 +18,8 @@ ObservationsWorker <- list(
               dbPtr,
               "SELECT *
                FROM observations
-               WHERE InvoicingDone = 0
-               ORDER BY observationsId DESC"
+               WHERE InvoiceCreated = 0
+               ORDER BY observationId DESC"
             )
   },
   

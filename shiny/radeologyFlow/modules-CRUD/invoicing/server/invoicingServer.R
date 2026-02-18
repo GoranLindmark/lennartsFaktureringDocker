@@ -58,7 +58,9 @@ InvoicingServer <- function(id, dbPtr, rv) {
     # ------------------------------------------------------------
     output$payDF <- DT::renderDT({
       df <- invoicesTable()
-      
+      # df$FakturaDatum <- as.Date(df$FakturaDatum, origin = "1899-12-30")
+      # df$FörfalloDatum <- as.Date(df$FörfalloDatum, origin = "1899-12-30")
+      # 
       if (nrow(df) == 0) return(NULL)
       
       DT::datatable(
@@ -72,9 +74,11 @@ InvoicingServer <- function(id, dbPtr, rv) {
           destroy = TRUE,
           columnDefs = list(
             list(visible = FALSE, targets = c(
+              which(names(df) == "invoiceId")   - 1,
               which(names(df) == "moms")        - 1,
               which(names(df) == "email")       - 1,
               which(names(df) == "Avläsningar") - 1,
+              which(names(df) == "Delsumma")    - 1,
               which(names(df) == "Klinik")      - 1
             ))
           )
